@@ -49,3 +49,21 @@ test "empty HealthData is a valid document" {
   }
   assert_eq(records.length(), 0)
 }
+
+///|
+test "bounded parsing rejects input length, record count and depth" {
+  let input = "<HealthData><Record/><Record/></HealthData>"
+  assert_true(
+    @apple-health-xml.parse_records_bounded(input, 100, 1, 5) is Err(_),
+  )
+  assert_true(@apple-health-xml.parse_records_bounded(input, 5, 9, 5) is Err(_))
+  assert_true(
+    @apple-health-xml.parse_records_bounded(input, 100, 9, 1) is Err(_),
+  )
+  assert_true(
+    @apple-health-xml.parse_records_bounded(input, 100, 2, 2) is Ok(_),
+  )
+  assert_true(
+    @apple-health-xml.parse_records_bounded(input, 100, -1, 2) is Err(_),
+  )
+}
