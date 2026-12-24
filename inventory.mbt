@@ -19,8 +19,8 @@ fn increment(counter : Map[String, Int32], key : String) -> Unit {
 /// Summarize record availability without interpreting health measurements or
 /// combining unrelated units. Missing fields are reported separately.
 pub fn record_inventory(records : Array[HealthRecord]) -> RecordInventory {
-  let by_type : Map[String, Int32] = {}
-  let by_source : Map[String, Int32] = {}
+  let by_type : Map[String, Int32] = Map([])
+  let by_source : Map[String, Int32] = Map([])
   let mut missing_type = 0
   let mut missing_source = 0
   for r in records {

@@ -1,0 +1,5 @@
+import {
+  "purge-unlimited/apple-health-xml" @health,
+}
+
+pkgtype(kind: "executable")
